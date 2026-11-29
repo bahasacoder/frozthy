@@ -125,19 +125,23 @@ export default function CartPage() {
   );
 
 
-  const handleWhatsAppCheckout = () => {
+  const handleWhatsAppCheckout = (e?: React.MouseEvent<HTMLButtonElement>) => {
+    if (e) e.preventDefault();
     if (cartItems.length === 0) return;
-    
 
-    // Ganti dengan nomor WhatsApp Admin PasarBone (awali dengan 62)
+    // Validasi wajib isi Nama & Alamat
+    if (!customerName.trim()) {
+      alert("Mohon isi Nama Lengkap Anda terlebih dahulu.");
+      return;
+    }
+    if (!customerAddress.trim()) {
+      alert("Mohon isi Alamat pengiriman Anda terlebih dahulu.");
+      return;
+    }
+
     const adminPhone = "6281268052229";
-
-    // Buat nomor referensi pesanan singkat berdasarkan tanggal & kode acak
-    // const orderCode = `FRZ-${new Date().getTime().toString().slice(-6)}`;
-    // const orderCode = generateIdCart;
     const orderCode = generateCartCode(Date.now());
 
-    // Format daftar produk yang dibeli
     const itemsList = cartItems
       .map((item, idx) => {
         const unitPrice = item.hargaItem - (item.hargaDiskon || 0);
@@ -153,9 +157,8 @@ export default function CartPage() {
       })
       .join("\n\n");
 
-    // Susun keseluruhan teks pesan WhatsApp
     const messageLines = [
-      `🛍️ *PESANAN BARU - PASARBONE*`,
+      `🛍️ *PESANAN BARU - FROZTHY*`,
       `No. Order: *#${orderCode}*`,
       `━━━━━━━━━━━━━━━━━━━━`,
       ``,
@@ -178,21 +181,45 @@ export default function CartPage() {
       `━━━━━━━━━━━━━━━━━━━━`,
       ``,
       `👤 *Data Pemesan:*`,
-      `• Nama: ${customerName.trim() || "-"}`,
-      `• Alamat: ${customerAddress.trim() || "-"}`,
+      `• Nama: ${customerName.trim()}`,
+      `• Alamat: ${customerAddress.trim()}`,
       customerNote.trim() ? `• Catatan: _${customerNote.trim()}_` : null,
       ``,
       `Mohon konfirmasi ketersediaan stok dan info pembayaran/rekeningnya. Terima kasih! 🙏`,
     ];
 
-    const finalMessage = messageLines.filter((line) => line !== null).join("\n");
-    // Pastikan nomor sudah berawalan 62 (bukan 08 atau +62)
+    const finalMessage = messageLines
+      .filter((line): line is string => line !== null)
+      .join("\n");
+
+    // Simpan ke localStorage agar bisa dilacak di halaman Cek Pesanan
+    try {
+      const existingOrders = JSON.parse(
+        localStorage.getItem("frozthy_orders") || "[]"
+      );
+      existingOrders.unshift({
+        orderCode,
+        customerName: customerName.trim(),
+        customerAddress: customerAddress.trim(),
+        grandTotal: grandTotalWithShipping ?? grandTotal,
+        itemsCount: totalQty,
+        createdAt: new Date().toISOString(),
+      });
+      localStorage.setItem("frozthy_orders", JSON.stringify(existingOrders));
+    } catch (err) {
+      console.error("Gagal menyimpan riwayat order lokal:", err);
+    }
+
     const formattedPhone = adminPhone.replace(/^0/, "62").replace(/\D/g, "");
+    const waUrl = `https://wa.me/${formattedPhone}?text=${encodeURIComponent(
+      finalMessage
+    )}`;
 
-    // Tambahkan tanda "/" setelah wa.me dan "$" sebelum {formattedPhone}
-    const waUrl = `https://wa.me/${formattedPhone}?text=${encodeURIComponent(finalMessage)}`;
-
-    window.open(waUrl, "_blank", "noopener,noreferrer");
+    // Gunakan window.location.href sebagai fallback jika window.open diblokir browser HP
+    const newWindow = window.open(waUrl, "_blank", "noopener,noreferrer");
+    if (!newWindow || newWindow.closed || typeof newWindow.closed === "undefined") {
+      window.location.href = waUrl;
+    }
   };
 
   // if (!mounted) { ...

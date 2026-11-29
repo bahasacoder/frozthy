@@ -230,7 +230,7 @@ export default function ContactPage({ initialDarkMode = false }: ContactPageProp
                     name="orderId"
                     value={formData.orderId}
                     onChange={handleChange}
-                    placeholder="Contoh: #INV-202601"
+                    placeholder="Contoh: #FRZ-202601"
                     className={`w-full rounded-lg border px-4 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-colors ${
                       isDarkMode
                         ? "bg-gray-800 border-gray-700 text-white placeholder-gray-500"

@@ -5,7 +5,7 @@ import { useTheme } from "@/context/ThemeContext"
 
 
 // Ganti nomor WhatsApp di bawah ini (gunakan format 628xxx tanpa tanda + atau spasi)
-const WHATSAPP_NUMBER = "6281234567890";
+const WHATSAPP_NUMBER = "6281268052229";
 
 const ORDER_TEMPLATE = encodeURIComponent(
   `Halo Admin Frozthy Frozen Food! 👋\nSaya mau pesan menu sehat:\n\n• Nama:\n• Alamat Lengkap (Patokan):\n• Kecamatan/Area (Sibulue / Watampone / Lainnya):\n• Daftar Pesanan:\n  1. \n  2. \n• Metode Bayar (Transfer / QRIS / COD Sibulue):`
@@ -13,7 +13,7 @@ const ORDER_TEMPLATE = encodeURIComponent(
 
 export default function CaraPemesananPage() {
   const { isDarkMode } = useTheme();
-  const whatsappUrl = `https://wa.me{WHATSAPP_NUMBER}?text=${ORDER_TEMPLATE}`;
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${ORDER_TEMPLATE}`;
 
   return (
     <main
@@ -245,7 +245,7 @@ export default function CaraPemesananPage() {
                 Pesan Sekarang via WhatsApp
               </a>
               <Link
-                href="/produk"
+                href="/shop"
                 className={`w-full sm:w-auto inline-flex justify-center items-center px-6 py-3.5 text-base font-semibold rounded-xl border transition ${
                   isDarkMode
                     ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/30 hover:bg-emerald-500/20"

@@ -12,22 +12,22 @@ interface ContactPageProps {
 
 const visiMisiList = [
   {
-    src: "/Fluffy_Chicks_Golden_Straw.png",
+    src: "https://images.pexels.com/videos/10130696/pexels-photo-10130696.jpeg",
     alt: "Anak ayam kampung alami",
     text: "Mengembangkan pertanian alami utamanya di sektor peternakan ayam kampung.",
   },
   {
-    src: "/Proud_Hen_Farmyard_Morning.png",
+    src: "https://cdn.jsdelivr.net/gh/free-whiteboard-online/Free-Erasorio-Alternative-for-Collaborative-Design@5836d3cfdc6d204d154b7992ff888b6df3e6759e/uploads/2026-02-12T05-51-25-172Z-bqpydx82p.png",
     alt: "Peternakan ayam kampung pagi hari",
     text: "Mengintegrasikan pemenuhan kebutuhan konsumen dengan kelestarian lingkungan.",
   },
   {
-    src: "/Farm_Fresh_Egg_Collection.png",
+    src: "https://images.pexels.com/photos/15384911/pexels-photo-15384911.jpeg",
     alt: "Koleksi telur ayam kampung segar",
     text: "Menghadirkan produk makanan yang alami, sehat, bergizi, dan berkualitas.",
   },
   {
-    src: "/Majestic_Rooster_Sunrise_Portrait.png",
+    src: "https://images.pexels.com/photos/9753326/pexels-photo-9753326.jpeg",
     alt: "Ayam jantan kampung",
     text: "Menggunakan pakan dan obat-obatan alami serta menghindari penggunaan antibiotik, vaksinasi, dan bahan kimia tambahan.",
   },
@@ -95,7 +95,7 @@ const { isDarkMode } = useTheme();
             }`}
           >
             <Image
-              src="/istockphoto-makanan-diet-seimbang.jpg"
+              src="https://cdn.jsdelivr.net/gh/free-whiteboard-online/Free-Erasorio-Alternative-for-Collaborative-Design@76d2f18cbbb5d6294cad122fbc5b62baf1d4f5ba/uploads/2026-02-12T07-03-40-599Z-su0xe2suz.png"
               alt="makanan-natural-seimbang"
               fill
               priority
@@ -170,7 +170,7 @@ const { isDarkMode } = useTheme();
                   }`}
                 >
                   <Image
-                    src="/istockphoto-makanan-diet-seimbang.jpg"
+                    src="https://images.pexels.com/photos/10886018/pexels-photo-10886018.jpeg"
                     alt="makanan-natural-seimbang"
                     fill
                     className="object-cover"
@@ -248,7 +248,7 @@ const { isDarkMode } = useTheme();
                 </h2>
                 <div className="relative w-full h-auto mx-auto flex justify-center">
                   <Image
-                    src="/Native_Chicken_Rustic_Studio_Shot.png"
+                    src="https://images.pexels.com/photos/20089278/pexels-photo-20089278.jpeg"
                     alt="anak ayam"
                     width={350}
                     height={350}
@@ -279,7 +279,7 @@ const { isDarkMode } = useTheme();
                 </h2>
                 <div className="relative w-full h-auto mx-auto flex justify-center">
                   <Image
-                    src="/Smoked_Chicken_Masterpiece.png"
+                    src="https://images.pexels.com/photos/34344355/pexels-photo-34344355.jpeg"
                     alt="anak ayam"
                     width={350}
                     height={350}
